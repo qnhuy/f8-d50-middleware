@@ -10,7 +10,7 @@ class TaskModel {
     const [results] = await pool.execute('select * from tasks where id = ?', [
       id,
     ])
-    return results
+    return results[0] || null
   }
 
   async create(taskData) {
@@ -43,7 +43,7 @@ class TaskModel {
     return results.affectedRows
   }
 
-  async remove(id) {
+  async destroy(id) {
     const [results] = await pool.execute('delete from tasks where id = ?', [id])
     return results.affectedRows
   }

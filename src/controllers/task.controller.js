@@ -1,7 +1,7 @@
 const taskModel = require('../models/task.model')
 
 class TaskController {
-  async findAll(req, res) {
+  async findAll(_, res) {
     const results = await taskModel.findAll()
     res.success(results)
   }
@@ -9,7 +9,7 @@ class TaskController {
   async findOne(req, res) {
     const id = req.params.id
     const result = await taskModel.findOne(id)
-    if (!result.length) return res.error(404, 'Resource not found')
+    if (!result) return res.error(404, 'Resource not found')
     res.success(result)
   }
 
@@ -39,7 +39,7 @@ class TaskController {
   }
 
   async remove(req, res) {
-    const result = await taskModel.remove(req.params.id)
+    const result = await taskModel.destroy(req.params.id)
     if (result === 0) return res.error(404, 'Resource not found')
     res.success(result)
   }

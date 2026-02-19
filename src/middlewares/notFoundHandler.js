@@ -1,5 +1,5 @@
-const notFoundHandler = (req, res) => {
-  res.error(404, `Cannot ${req.method} ${req.url}`)
+const notFoundHandler = (_, res) => {
+  res.error(404, `Resource not found`)
 }
 
 module.exports = notFoundHandler

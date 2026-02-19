@@ -30,7 +30,7 @@ const createRateLimiter = ({ windowMS, maxRequest, message }) => {
 const defaultConfig = {
   windowMS: 60000,
   maxRequest: 100,
-  message: 'Too many request',
+  message: 'Too many requests',
 }
 
 const apiRateLimiter = createRateLimiter(defaultConfig)
